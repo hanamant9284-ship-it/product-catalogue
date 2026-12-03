@@ -89,7 +89,7 @@ Success bodies are JSON. There is no response envelope for successful reads.
 - A single product is the product object.
 - A list endpoint returns `{ "items": Product[] }` unless the endpoint is defined to return a split, as category does: `{ "topRated": Product[], "others": Product[] }`.
 - Categories return `{ "items": string[] }`.
-- A successful enquiry returns `202` and `{ "ok": true }`. `202` here means the SMTP server accepted the message, not that it was queued for later by us. We do not have a queue.
+- A successful enquiry returns `201` and `{ "message": "Your enquiry has been submitted successfully." }` only after the SMTP server accepts the message. We do not queue enquiries.
 
 Errors always use:
 
@@ -129,7 +129,7 @@ Backend, with Vitest:
 - Fake Store mapper: `image` → `imageUrl`, `rating.rate` → `rating.average`.
 - Featured selection: configured order, missing ids skipped, remainder filled by the rating sort, length at most five.
 - Category split and search matching (title, description, case-insensitive).
-- Supertest: product 200/404, search and featured not captured by `:id`, enquiry 202 only when the fake sender resolves, 400 and 404 send nothing, sender failure returns 502 and not success.
+- Supertest: product 200/404, search and featured not captured by `:id`, enquiry 201 only when the fake sender resolves, 400 and 404 send nothing, sender failure returns 502 and not success.
 
 Frontend, with React Testing Library:
 

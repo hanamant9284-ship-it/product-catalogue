@@ -1,0 +1,9 @@
+process.env.FRONTEND_ORIGIN = "http://localhost:5173";
+process.env.FAKE_STORE_API_URL = "https://fakestoreapi.com";
+process.env.FEATURED_PRODUCT_IDS = "";
+process.env.SALES_INBOX = "sales@example.com";
+process.env.SMTP_HOST = "localhost";
+process.env.SMTP_PORT = "1025";
+process.env.SMTP_SECURE = "false";
+process.env.SMTP_USER = "";
+process.env.SMTP_PASSWORD = "";
