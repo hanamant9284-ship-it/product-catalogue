@@ -1,0 +1,31 @@
+:root {
+  color: #1c1917;
+  background: #fafaf9;
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.5;
+  --border: #e7e5e4;
+  --muted: #57534e;
+  --danger: #9f1239;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 3px;
+}

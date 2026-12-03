@@ -1,0 +1,39 @@
+.page {
+  display: grid;
+  gap: 2rem;
+}
+
+.heading h1 {
+  margin: 0.35rem 0 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  text-transform: capitalize;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #92400e;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.productSection {
+  display: grid;
+  gap: 1rem;
+}
+
+.productSection h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.emptyState,
+.emptySection {
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px dashed #c9c1b8;
+  border-radius: 1rem;
+  color: var(--muted);
+  text-align: center;
+}

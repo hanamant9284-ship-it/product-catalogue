@@ -30,7 +30,7 @@ Frontend and backend each own their TypeScript DTOs. Field names match. There is
 | `/category/:category` | `GET /api/categories/:category/products` — top-rated section and the rest |
 | `/search` | `GET /api/products/search?q=` — title or description |
 | `/products/:id` | `GET /api/products/:id` and the enquiry form |
-| `/enquiry/thank-you` | Static confirmation. Reached only after enquiry `202` |
+| `/enquiry/thank-you` | Static confirmation. Reached only after enquiry `201` |
 
 The enquiry submit control is disabled while the mutation `isPending` is true. A failed response leaves the user on the product page with the error visible.
 
@@ -59,7 +59,7 @@ Enquiry write:
 2. Process-local rate limiter runs. If it trips, respond `429` and do not send.
 3. Service loads the product. Missing product → `404` and do not send.
 4. Service calls `EmailSender.send`.
-5. The route returns `202 { ok: true }` only after `send` resolves.
+5. The route returns `201 { "message": "Your enquiry has been submitted successfully." }` only after `send` resolves.
 6. If `send` rejects, the middleware returns `502`. The client must not show Thank You.
 
 Startup fails fast if required environment variables are missing or malformed.
@@ -118,7 +118,7 @@ interface EmailSender {
 }
 ```
 
-`SmtpEmailSender` uses Nodemailer against `SMTP_HOST` / `SMTP_PORT`. Locally those point at Mailpit. `send` resolves only when the SMTP server accepts the message. A rejected recipient, a connection error, or a timeout rejects, and the enquiry route turns that into `502`.
+`SmtpEmailSender` uses Nodemailer with `SMTP_HOST`, `SMTP_PORT`, and `SMTP_SECURE`; `SMTP_USER` / `SMTP_PASSWORD` provide optional authentication. Locally these point at Mailpit without authentication. `send` resolves only when the SMTP server accepts the message. A rejected recipient, a connection error, or a timeout rejects, and the enquiry route turns that into `502`.
 
 The enquiry service builds a plain-text body containing the product id and title plus the customer name, email, phone (if present), and message. Recipient is `SALES_INBOX`.
 
@@ -136,7 +136,7 @@ Base path `/api`. JSON only.
 | `GET` | `/api/products/:id` | `200` `Product` or `404` |
 | `GET` | `/api/categories` | `200` `{ "items": string[] }` |
 | `GET` | `/api/categories/:category/products` | `200` `{ "topRated": Product[], "others": Product[] }` |
-| `POST` | `/api/enquiries` | `202` `{ "ok": true }` |
+| `POST` | `/api/enquiries` | `201` `{ "message": "Your enquiry has been submitted successfully." }` |
 
 `/api/products/featured` and `/api/products/search` are registered before `/api/products/:id`. Otherwise `featured` and `search` are captured as ids.
 
@@ -193,10 +193,11 @@ Error body:
 |---|---|
 | `PORT` | API listen port |
 | `FRONTEND_ORIGIN` | CORS allowlist |
-| `FAKESTORE_BASE_URL` | Fixed upstream origin |
+| `FAKE_STORE_API_URL` | Fixed upstream origin |
 | `FEATURED_PRODUCT_IDS` | Comma-separated ids, may be empty |
 | `SALES_INBOX` | Enquiry recipient |
-| `SMTP_HOST`, `SMTP_PORT` | Nodemailer target (Mailpit locally) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE` | Nodemailer target (Mailpit locally) |
+| `SMTP_USER`, `SMTP_PASSWORD` | Optional SMTP authentication |
 | `VITE_API_BASE_URL` | Frontend API origin; dev may use a Vite proxy instead |
 
 ### Deliberately excluded
@@ -210,7 +211,7 @@ Implement in this order, and stop inside 2–3 hours:
 1. API skeleton, config, error middleware, health.
 2. Mapper, repository, product service, product routes (static paths first).
 3. SPA pages for home, category, search, and product detail.
-4. Enquiry route, SMTP sender, form disable-while-pending, Thank You only on `202`.
+4. Enquiry route, SMTP sender, form disable-while-pending, Thank You only on `201`.
 5. Unit and Supertest coverage listed in `AGENTS.md`, plus a short README (run steps, Mailpit URL, featured-id rule, process-local limiter).
 
 If time is short, keep the enquiry success rule, route order, and featured fallback. Drop polish before dropping those.
