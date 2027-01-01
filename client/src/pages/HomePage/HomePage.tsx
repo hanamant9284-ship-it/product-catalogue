@@ -20,8 +20,8 @@ export function HomePage() {
     <div className={styles.page}>
       <section className={styles.hero} aria-labelledby="home-title">
         <p className={styles.eyebrow}>Thoughtful finds, all in one place</p>
-        <h1 id="home-title">Find your next favorite.</h1>
-        <p>Explore well-rated pieces, browse by category, or search the catalogue.</p>
+        <h1 id="home-title">Find your next favorite products</h1>
+        <p> Explore well-rated pieces, browse by category, or search the catalogue. </p>
         <Link className={styles.searchLink} to="/search">
           Search products
         </Link>
