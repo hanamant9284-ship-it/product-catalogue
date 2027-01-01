@@ -21,8 +21,17 @@ export function createApp(
   const app = express();
 
   app.use(helmet());
-  app.use(cors({ origin: config.FRONTEND_ORIGIN }));
-  app.use(express.json());
+app.use(cors({
+  origin: config.FRONTEND_ORIGIN,
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: [
+    'Content-Type',
+    'Accept',
+    'ngrok-skip-browser-warning',
+  ],
+}));  
+
+app.use(express.json());
 
   app.get("/api/health", (_request, response) => {
     response.status(200).json({ status: "ok" });

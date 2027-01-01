@@ -100,6 +100,9 @@ describe('product API response validation', () => {
       '/api/products/search?q=blue+lamp',
       expect.objectContaining({ signal: controller.signal }),
     )
+    const searchHeaders = fetchMock.mock.calls[0]?.[1]?.headers
+    expect(searchHeaders).toBeInstanceOf(Headers)
+    expect(new Headers(searchHeaders).get('ngrok-skip-browser-warning')).toBe('true')
 
     controller.abort()
     await expect(search).rejects.toMatchObject({ name: 'AbortError' })
@@ -122,6 +125,7 @@ describe('product API response validation', () => {
       expect.objectContaining({
         method: 'POST',
         body: JSON.stringify(enquiry),
+        headers: expect.any(Headers),
       }),
     )
   })

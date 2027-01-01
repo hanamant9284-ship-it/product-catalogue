@@ -47,6 +47,7 @@ export async function apiClient(
 ): Promise<unknown> {
   const headers = new Headers(init?.headers)
   headers.set('Accept', 'application/json')
+  headers.set('ngrok-skip-browser-warning', 'true')
   if (init?.body !== undefined && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')
   }
