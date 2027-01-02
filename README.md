@@ -34,6 +34,22 @@ access. The frontend uses `/api`; Vite proxies it to the backend on port 3001.
 
 To stop Mailpit, run `docker compose down` from the repository root.
 
+## Vercel deployment
+
+The repository deploys the React build from `client/dist` and the Express app
+through `api/index.ts`. Configure these environment variables in Vercel:
+
+- `FRONTEND_ORIGIN` - the deployed frontend origin, for example
+  `https://product-catalogue.vercel.app`
+- `FAKE_STORE_API_URL=https://fakestoreapi.com`
+- `FEATURED_PRODUCT_IDS`
+- `SALES_INBOX`
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, and optional `SMTP_USER` /
+  `SMTP_PASSWORD`
+
+Vercel must use this repository root as the project root. The `/api/*`
+rewrites send API requests to the Express serverless handler.
+
 ## Checks
 
 ```bash
